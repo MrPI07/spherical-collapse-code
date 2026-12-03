@@ -240,6 +240,7 @@ src/
 datos/              resultados guardados por modelo
 graficas-SCM.nb     notebook de Mathematica que grafica datos/
 graficas-SCM.ipynb  el mismo notebook en Python (numpy + matplotlib)
+manual-modelos.md   guía para agregar un modelo nuevo
 test/               notebooks de Mathematica y datos de comparación
 ```
 
@@ -253,6 +254,10 @@ test/               notebooks de Mathematica y datos de comparación
 2. Numérico: derivar de `NumericDEModel` e implementar `initial_state`, `rhs`
    y `observables`; llamar a `build()` al final del constructor.
 3. Registrarlo en `available_models()` y `make_model()` (`src/cosmology.cpp`).
+
+La guía completa, con un ejemplo que compila para cada caso, los requisitos
+(dominio, hilos), cómo ajustar condiciones iniciales y cómo verificar el
+modelo, está en [manual-modelos.md](manual-modelos.md).
 
 ## Validación
 
