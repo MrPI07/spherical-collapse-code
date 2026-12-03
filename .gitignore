@@ -4,3 +4,6 @@ main
 *.o
 *.d
 .vscode/
+
+# Jupyter
+.ipynb_checkpoints/

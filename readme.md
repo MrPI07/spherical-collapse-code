@@ -150,15 +150,22 @@ Viana & Liddle (1996) al espectro BBKS:
 configuración, para que todos los modelos tengan la misma abundancia de
 cúmulos hoy.
 
-## Gráficas (Mathematica)
+## Gráficas (Mathematica y Python)
 
-`graficas-SCM.nb` grafica todos los archivos de `datos/<carpeta>/`. Debe estar
-en la raíz del proyecto, junto a `datos/`, porque busca los datos con
-`NotebookDirectory[]`. Se abre en Mathematica y se evalúa con
-*Evaluación → Evaluar notebook*. Los modelos sin carpeta en `datos/` se omiten
-solos.
+Hay dos notebooks equivalentes que grafican todos los archivos de
+`datos/<carpeta>/`, con las mismas figuras, nombres y colores:
 
-Contenido:
+| Notebook               | Requisitos                 | Cómo se ejecuta                                    |
+|------------------------|----------------------------|----------------------------------------------------|
+| `graficas-SCM.nb`      | Mathematica                | *Evaluación → Evaluar notebook*                    |
+| `graficas-SCM.ipynb`   | Python 3, numpy, matplotlib | Jupyter o VS Code: *Run All*                     |
+
+Los dos deben estar en la raíz del proyecto, junto a `datos/`: el de
+Mathematica busca los datos con `NotebookDirectory[]` y el de Python en la
+carpeta de trabajo, que Jupyter y VS Code fijan en la del notebook. Los modelos
+sin carpeta en `datos/` se omiten solos.
+
+Contenido (26 figuras y dos tablas):
 
 - **Parámetros del SCM**: δ_c, D/a, 1+δ_ta, y_vir y Δ_vir contra z, más δ_c y
   Δ_vir relativos a ΛCDM.
@@ -170,17 +177,19 @@ Contenido:
   10¹⁴ y 10¹⁵ h⁻¹M_⊙, N(<z) relativo a ΛCDM, dN/dz por bin de masa
   (`modeloHalos`) y una tabla con N(z<1) y N total.
 
-La primera celda tiene las opciones:
+La primera celda de código tiene las opciones (mismos nombres en los dos):
 
 | Variable        | Por defecto | Efecto                                              |
 |-----------------|-------------|-----------------------------------------------------|
-| `exportar`      | `False`     | `True`: guarda cada figura como PDF en `graficas/`  |
+| `exportar`      | `False`     | `True`: guarda cada figura en `graficas/`           |
+| `formato`       | `"pdf"`     | solo Python: formato de exportación (`"png"`, `"svg"`…); Mathematica exporta PDF |
 | `incluirFuturo` | `False`     | `True`: incluye a > 1 en las gráficas de cosmología |
 | `zmaxHalos`     | `3`         | z máximo de las gráficas de dn/dM y dN/dz           |
-| `excluirRel`    | `{"EdS"}`   | modelos omitidos en las gráficas relativas a ΛCDM   |
+| `excluirRel`    | `EdS`       | modelos omitidos en las gráficas relativas a ΛCDM   |
 | `modelosTodos`  | 9 modelos   | carpeta → etiqueta de la leyenda (orden y nombres)  |
 
-Las figuras quedan también en la asociación `figs` (p. ej. `figs["delta_c"]`)
+Las figuras quedan también en `figs` (p. ej. `figs["delta_c"]`), una
+asociación en Mathematica y un diccionario de figuras de matplotlib en Python,
 para reutilizarlas o exportarlas a mano. Para tener todos los paneles, los
 datos se generan con `make modelos ARGS="--all"`.
 
@@ -230,6 +239,7 @@ src/
   main.cpp            línea de comandos y escritura de archivos
 datos/              resultados guardados por modelo
 graficas-SCM.nb     notebook de Mathematica que grafica datos/
+graficas-SCM.ipynb  el mismo notebook en Python (numpy + matplotlib)
 test/               notebooks de Mathematica y datos de comparación
 ```
 
