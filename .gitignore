@@ -1,0 +1,5 @@
+# Compilación
+build/
+main
+*.o
+*.d
